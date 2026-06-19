@@ -1,0 +1,52 @@
+name: sipadi
+description: SIPADI - Sistem Identifikasi Penyakit Daun Padi menggunakan Deep Learning
+
+publish_to: "none"
+
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # UI Components
+  cupertino_icons: ^1.0.2
+
+  # ✅ TFLite Integration - PLUGIN UTAMA
+  tflite_flutter: ^0.11.0
+
+  # ✅ Camera & Image Processing
+  camera: ^0.10.5+5
+  image_picker: ^1.0.4
+  image: ^4.1.3
+
+  # ✅ Permission Handling
+  permission_handler: ^11.0.1
+
+  # ✅ Path Provider
+  path_provider: ^2.1.1
+  path: ^1.8.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0
+  flutter_launcher_icons: ^0.14.2
+
+# ==========================================
+# ✅ BAGIAN PENTING: DAFTARKAN ASSETS
+# ==========================================
+flutter:
+  uses-material-design: true
+
+  assets:
+    # ✅ Model TFLite dan Labels
+    - assets/model/FineTuned_EfficientNetB0_b16_e50_lr0.001_Adam_opt_Adam.tflite
+    - assets/model/labels.txt
+
+flutter_launcher_icons:
+  android: true
+  image_path: "assets/images/logo.png"
